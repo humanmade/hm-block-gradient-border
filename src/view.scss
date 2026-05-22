@@ -1,0 +1,29 @@
+/* stylelint-disable declaration-no-important */
+
+.is-style-gradient-border {
+	position: relative;
+	border: 0 !important;
+	z-index: 1;
+}
+
+.is-style-gradient-border::after {
+	content: "";
+	position: absolute;
+	z-index: 2;
+	inset: 0;
+	pointer-events: none;
+
+	border-radius: inherit;
+
+	transition:
+		padding 300ms ease-in-out,
+		border-radius 300ms ease-in-out;
+
+	/* border width is set via --border-width, defaulting to 2px */
+	padding: var(--border-width, 2px);
+	background: var(--border-gradient);
+	-webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+	mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+}
